@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sudharshana Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        /* --- 2. Colors & Tokens --- */
+        :root {
+            --bg-surface: #fdf9f5;
+            --surface-container-low: #f5f0eb; /* Slight tonal shift for sectioning */
+            --primary: #80534e;
+            --primary-container: #d29c96;
+            --secondary: #586150;
+            --ink-charcoal: #1c1b1a;
+            
+            --font-display: 'Newsreader', serif;
+            --font-body: 'Noto Serif', serif;
+        }
+
+        /* --- Base Reset & Typography --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-surface);
+            color: var(--ink-charcoal);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Subtle pseudo-grain effect via background image can be added here */
+        }
+
+        h1, h2, h3, .display-font {
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        a {
+            color: var(--ink-charcoal);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- 5. Components --- */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-container));
+            color: var(--bg-surface);
+            border: none;
+            border-radius: 0.375rem; /* md roundedness */
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: 0.875rem; /* label-md */
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(28, 27, 26, 0.05); /* Ambient shadow */
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* Container & Proportional Spacing */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* --- Layout Sections --- */
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 0;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+
+        /* Hero Section (Asymmetrical) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 4rem;
+            margin-bottom: 8.5rem; /* spacing-24 */
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--ink-charcoal);
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        .hero-image-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            box-shadow: 0 30px 60px rgba(28, 27, 26, 0.06);
+        }
+
+        /* Background blob decoration for asymmetry */
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            width: 80%;
+            height: 80%;
+            background-color: var(--surface-container-low);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            z-index: -1;
+        }
+
+        /* Gallery Section */
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-header span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--secondary);
+        }
+
+        .gallery-header h2 {
+            font-size: 3rem;
+            font-style: italic;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 8.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-tall {
+            grid-row: span 2;
+        }
+        
+        .item-wide {
+            grid-column: span 2;
+        }
+
+        /* Card element inside gallery */
+        .card {
+            background-color: var(--bg-surface);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 0.875rem;
+            font-style: italic;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Caption under images */
+        .caption {
+            background-color: var(--surface-container-low);
+            padding: 1.5rem;
+        }
+        .caption h3 { font-size: 1.25rem; font-style: italic; }
+        .caption p { font-size: 0.8rem; font-style: italic; color: var(--secondary); }
+
+        /* Quote Section */
+        .quote-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 8.5rem auto;
+        }
+
+        .quote-section h2 {
+            font-size: 2.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-section p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--secondary);
+        }
+
+        /* About Section (Background shift instead of borders) */
+        .about-section {
+            background-color: var(--surface-container-low);
+            padding: 5rem 0;
+            margin-bottom: 4rem;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            gap: 4rem;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+            transform: rotate(3deg); /* Intentional Hand-placed asymmetry */
+            box-shadow: 0 20px 40px rgba(28, 27, 26, 0.08); /* Ambient shadow */
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        footer h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        footer .links {
+            margin-bottom: 1rem;
+        }
+
+        footer .links a {
+            margin: 0 0.5rem;
+            color: var(--secondary);
+        }
+
+        footer p {
+            font-size: 0.7rem;
+            color: var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; margin-top: 2rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .item-tall, .item-wide { grid-row: span 1; grid-column: span 1; }
+            .about-container { flex-direction: column; text-align: center; padding: 0 2rem;}
+            .about-image img { transform: rotate(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">The Sudharshana Archive</div>
+            <nav>
+                <a href="#">Our Story</a>
+            </nav>
+            <div style="width: 150px;"></div> </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>The Art of<br>the<br>Handwritten<br>Word</h1>
+                    <p>Preserving the tactile intimacy of memory through artisanal stationery and the timeless grace of ink on parchment.</p>
+                    <button class="btn-primary">Begin Your Letter</button>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="IMG_1280.PNG" alt="Woman taking mirror selfie">
+                </div>
+            </section>
+
+            <section class="gallery">
+                <div class="gallery-header">
+                    <div>
+                        <span>Creation</span>
+                        <h2>The Gallery</h2>
+                    </div>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item item-tall" style="display: flex; flex-direction: column;">
+                        <img src="plant.png" alt="Pressed botanicals" style="flex: 1;">
+                        <div class="caption">
+                            <h3>Botanical Preservation</h3>
+                            <p>Hand-pressed flora for eternal summers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item item-wide">
+                        <img src="red.png" alt="Wax Seal" style="height: 250px;">
+                    </div>
+
+                    <div class="gallery-item card">
+                        <div>
+                            <h3>Ink & Alchemy</h3>
+                            <p>Our bespoke inks are mixed in small batches using traditional pigments and distilled rain, creating a depth of color that whispers on the page.</p>
+                        </div>
+                        <img src="ink.png" alt="Ink bottle and quill" style="height: 180px; margin-top: 1rem;">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="IMG_1281.PNG" alt="Portrait" style="height: 100%;">
+                    </div>
+                </div>
+            </section>
+
+            <section class="quote-section">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--secondary)" style="margin-bottom: 1rem; opacity: 0.5;">
+                    <path d="M12 2L15 8L22 9L17 14L18 21L12 17.5L6 21L7 14L2 9L9 8L12 2Z"></path>
+                </svg>
+                <h2>"A letter is a piece of one's soul captured in ink, a whisper that survives the passage of time."</h2>
+                <p>— Sudharshana </p>
+            </section>
+        </main>
+    </div>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>About me</h2>
+                <p>In love with music and art and a person. Ask a lover what coffee. Loves to watch the sunsets by beaches and prefers biryani over pizza all day and a great listener and love to communicate with people on a deeper level.</p>
+            </div>
+            <div class="about-image">
+                <img src="IMG_1282.PNG" alt="About portrait">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3 class="display-font">The Sudharshana Archive</h3>
+        <div class="links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <p>© 2026 The Sudharshana Archive. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
